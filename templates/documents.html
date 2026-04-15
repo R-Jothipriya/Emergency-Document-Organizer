@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Documents</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            background-color: #0056b3;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #004085;
+        }
+
+        .container {
+            padding: 20px 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .action-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    margin: 0 5px 0 0;
+}
+
+.action-btn:hover {
+    background-color: #0056b3;
+}
+     
+
+        /* Status colors */
+        .status-safe { color: green; font-weight: bold; }
+        .status-expiring { color: orange; font-weight: bold; }
+        .status-expired { color: red; font-weight: bold; }
+
+        /* Action buttons */
+        .btn {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 5px;
+        }
+
+        .btn-primary { background-color: #007bff; }
+        .btn-primary:hover { background-color: #0056b3; }
+
+        .btn-danger { background-color: #dc3545; }
+        .btn-danger:hover { background-color: #a71d2a; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+       <a href="/">Home</a> 
+       <a href="/dashboard/{{ user_id }}">Dashboard</a>
+    </div>
+
+    <div class="container">
+        <h1>Your Documents</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Document Name</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>Actions</th> <!-- New column -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for doc in documents %}
+                <tr>
+                    <td>{{ doc.name }}</td>
+                    <td>{{ doc.expiry_date }}</td>
+                    <td class="
+                        {% if doc.status == 'Safe' %}status-safe
+                        {% elif doc.status == 'Expiring Soon' %}status-expiring
+                        {% else %}status-expired
+                        {% endif %}
+                    ">{{ doc.status }}</td>
+                    <td>
+    <!-- Update button: simple link -->
+    <a href="/edit_document/{{ doc.id }}/{{ user_id }}" class="action-btn">Update</a>
+
+    <!-- Delete button: inline form -->
+    <a href="/delete_document_page/{{ doc.id }}/{{ user_id }}" 
+   style="display:inline-block; padding:6px 12px; background-color:#007bff; color:white; text-decoration:none; border-radius:4px; font-size:14px; font-weight:bold; margin-right:5px;">
+   Delete
+</a>
+</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

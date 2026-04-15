@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Document</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f8f9fa; margin: 0; }
+        .container { padding: 30px; max-width: 500px; margin: auto; }
+        h1 { margin-bottom: 20px; }
+        input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #218838; }
+        a { display: inline-block; margin-top: 10px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Document</h1>
+        <form action="/update_document/{{ doc.id }}/{{ user_id }}" method="post">
+            <input type="text" name="name" value="{{ doc.name }}" placeholder="Document Name" required>
+            <input type="text" name="number" value="{{ doc.number }}" placeholder="Document Number">
+            <input type="date" name="expiry_date" value="{{ doc.expiry_date }}" required>
+            <input type="text" name="reminder_before" value="{{ doc.reminder_before }}" placeholder="Reminder Before (days/months)">
+            <button type="submit">Save Changes</button>
+        </form>
+        <a href="/documents/{{ user_id }}">Back to Documents</a>
+    </div>
+</body>
+</html>

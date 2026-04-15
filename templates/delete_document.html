@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Document</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f8f9fa; 
+            margin: 0; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container { 
+            background-color: #fff; 
+            padding: 40px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+            text-align: center; 
+            max-width: 450px; 
+            width: 100%;
+        }
+        h1 { 
+            margin-bottom: 20px; 
+            font-size: 24px; 
+            color: #333; 
+        }
+        p { 
+            font-size: 16px; 
+            margin-bottom: 30px; 
+            color: #555; 
+        }
+        .btn {
+            display: inline-block; 
+            min-width: 120px;       /* fixed minimum width */
+            padding: 10px 20px; 
+            font-size: 14px; 
+            font-weight: bold; 
+            border-radius: 6px; 
+            text-decoration: none; 
+            cursor: pointer; 
+            border: none; 
+            margin: 0 10px 0 0;     /* right margin for spacing */
+            transition: 0.3s;
+        }
+        .btn-delete { 
+            background-color: #dc3545; 
+            color: white; 
+        }
+        .btn-delete:hover { 
+            background-color: #b02a37; 
+        }
+        .btn-cancel { 
+            background-color: #6c757d; 
+            color: white; 
+        }
+        .btn-cancel:hover { 
+            background-color: #5a6268; 
+        }
+        form { display: inline-block; margin: 0; }
+        .buttons-wrapper { margin-top: 20px; }  /* add some spacing above buttons */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Delete Document</h1>
+        <p>Are you sure you want to delete the document: <strong>{{ doc.name }}</strong>?</p>
+        <div class="buttons-wrapper">
+            <form action="/delete_document/{{ doc.id }}/{{ user_id }}" method="post">
+                <button type="submit" class="btn btn-delete">Yes, Delete</button>
+            </form>
+            <a href="/documents/{{ user_id }}" class="btn btn-cancel">Cancel</a>
+        </div>
+    </div>
+</body>
+</html>

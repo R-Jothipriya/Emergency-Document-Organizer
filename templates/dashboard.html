@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            background-color: #0056b3;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background-color: #004085;
+        }
+
+        .container {
+            padding: 20px 30px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        /* Summary Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            flex: 1 1 200px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .card img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+        }
+
+        .card-content span {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Centered Add Document Form */
+        .form-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .add-document {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            width: 500px;
+            max-width: 90%;
+        }
+
+        .add-document h2 {
+            margin-bottom: 20px;
+        }
+
+        .add-document input,
+        .add-document button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .add-document button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .add-document button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+       <a href="/">Home</a> 
+       <a href="/documents/{{ user_id }}">Documents</a>
+    </div>
+
+    <div class="container">
+        <h1>Dashboard</h1>
+
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card">
+                <img src="/static/images/doc_safe.png" alt="Safe">
+                <div class="card-content">
+                    <span>{{ safe }}</span>
+                    <small>Safe</small>
+                </div>
+            </div>
+            <div class="card">
+                <img src="/static/images/doc_warning.png" alt="Expiring Soon">
+                <div class="card-content">
+                    <span>{{ expiring_soon }}</span>
+                    <small>Expiring Soon</small>
+                </div>
+            </div>
+            <div class="card">
+                <img src="/static/images/doc_expired.png" alt="Expired">
+                <div class="card-content">
+                    <span>{{ expired }}</span>
+                    <small>Expired</small>
+                </div>
+            </div>
+            <div class="card">
+                <img src="/static/images/doc_safe.png" alt="Total Documents">
+                <div class="card-content">
+                    <span>{{ total }}</span>
+                    <small>Total Documents</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centered Add Document Form -->
+        <div class="form-container">
+            <div class="add-document">
+                <h2>Add Document</h2>
+                <form method="post" action="/add_document/{{ user_id }}">
+                    <input type="text" name="name" placeholder="Document Name" required>
+                    <input type="text" name="number" placeholder="Document Number (optional)">
+                    <input type="date" name="expiry_date" required>
+                    <input type="text" name="reminder_before" placeholder="Reminder Before (days/months)">
+                    <button type="submit">Add Document</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
