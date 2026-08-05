@@ -46,15 +46,7 @@ The user renews the document before it expires.
 
 Real-World Use Cases
 ------------------------------------------------------------------------------------------------------
-Aadhaar Card
-PAN Card
-Passport
-Driving License
-Vehicle Insurance
-Health Insurance
-Educational Certificates
-Employee ID Renewal
-Visa Documents
+Aadhaar Card ,PAN Card ,Passport ,Driving License ,Vehicle Insurance ,Health Insurance ,Educational Certificates ,Employee ID Renewal ,Visa Documents ,
 
 Key Features Implemented
 --------------------------------------------------------------------------------------------------------
