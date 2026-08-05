@@ -50,9 +50,4 @@ Aadhaar Card ,PAN Card ,Passport ,Driving License ,Vehicle Insurance ,Health Ins
 
 Key Features Implemented
 --------------------------------------------------------------------------------------------------------
-CRUD Operations
-RESTful API Development
-SQL Database Integration
-Reminder Scheduling Logic
-Input Validation
-Error Handling
+CRUD Operations ,RESTful API Development ,SQL Database Integration , Reminder Scheduling Logic , Input Validation ,Error Handling
